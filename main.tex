@@ -10,6 +10,8 @@
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \usepackage[flushleft]{threeparttable}
+\usepackage{caption}
+\usepackage{float}
 
 \onehalfspacing
 \title{
@@ -52,7 +54,7 @@ According to the \href{https://www.kaggle.com/datasets/bismasajjad/global-ai-job
     \end{tabular}
 \end{table}
 
- The original dataset includes locations, local currencies and details about the application process, which we decided to omit as they are irrelevant for the current scope of our analysis. Benefits score was first used for plot 3.6, however we decided to use company size instead as it provides a more meaningful insight. 
+The original dataset includes locations, local currencies and details about the application process, which we decided to omit as they are irrelevant for the current scope of our analysis. 
 
 \subsection{Objective}
 The field of AI related job positions have been rapidly growing in the past years. This analysis aims to capture key trends and dynamics within the domain with a main focus on salaries while also providing insights on details such as the relationship between years of experience and remote work and the concentration of salaries across different industries.
@@ -64,7 +66,21 @@ These insights can benefit both employees and employers by providing an overview
 \subsection{Distribution and Shape}
 In order to create a visual representation of the data that is interpretable at a glance, we have decided to form bins of equal length. To determine the initial bin sizing for a sample size of $N = 15\,000$, we used $2^k \geq N$, which yielded $k = 13.87 \approx 14$ for the number of bins. Dividing our dataset into 14 equal bins resulted in a bin length of $h = \frac{x_{max}-x_{min}}{k} = 26184$ given that salaries range from \$32\,519 to \$399\,095.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{_figures/freq_eq.png}
+    \caption{Frequency Distribution of Salaries Using Bins of Equal Length}
+    \label{fig:freq_eq}
+\end{figure}
+
 By plotting a histogram using the bins described, it becomes clear that the salaries contain some potential outliers, extremes that distort the overall shape of the distribution, limiting the chart's capability to aid a deeper understanding. The fact that the bins have unintuitive boundaries and length also contributes to this limitation.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{_figures/freq_uneq.png}
+    \caption{Frequency Distribution of Salaries Using Bins of Unequal Length}
+    \label{fig:freq_uneq}
+\end{figure}
 
 To address this, we introduced a frequency density distribution of the salaries based on unequal bin lengths that are easier to interpret. Using this methodology, the majority of the salaries can be more effectively compared to each other, while the extremes are grouped into a single bin. Even though the histogram shows that the highest frequency bin is the one spanning from \$100\,000 to \$150\,000, it is largely due to its width of \$50\,000. The highest concentration of salaries is in the \$50\,000 to \$75\,000 range, closely followed by the \$75\,000 to \$100\,000 category.
 
@@ -134,30 +150,46 @@ The distribution shows a clear concentration of earners in the lower half of the
 
 Pearson's second skewness coefficient indicates a moderate right skew on the whole range of the distribution. The same can be seen in the interquartile and interdecile ranges with an even stronger skewness in the latter. These findings are also supported by the standardized third moment taking a moderately large positive value. The shape of the distribution is confirmed by the excess kurtosis value being greater than zero, signaling heavier tails compared to a normal distribution.
 
-\begin{table}[htbp]
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.52\textwidth}
     \centering
-    \begin{threeparttable}
-        \caption{Measures of Location and Dispersion for Salaries (\$)}
-        \label{tab:location_dispersion_metrics}
-        \begin{tabular}{lr p{0.5cm} lr}
-            \toprule
-            \multicolumn{2}{c}{\textbf{Location Measures}} &                  & \multicolumn{2}{c}{\textbf{Dispersion Measures}}                                                  \\
-            \cmidrule{1-2} \cmidrule{4-5}
-            \textbf{Metric}                                & \textbf{Value}   &                                                  & \textbf{Metric}             & \textbf{Value}   \\
-            \midrule
-            Minimum                                        & 32\,519.00       &                                                  & Range ($R$)                 & 366\,576.00      \\
-            Lower Decile ($D_1$)                           & 53\,084.40       &                                                  & Interquartile Range (IQR)   & 76\,232.25       \\
-            Lower Quartile ($Q_1$)                         & 70\,179.25       &                                                  & Interdecile Range (IDR)     & 146\,150.40      \\
-            Median                                         & 99\,705.00       &                                                  & Variance                    & 3\,631\,138\,850 \\
-            Mean                                           & 115\,348.97      &                                                  & Standard Deviation          & 60\,258.93       \\
-            Upper Quartile ($Q_3$)                         & 146\,411.50      &                                                  & Relative Standard Deviation & 0.52             \\
-            Upper Decile ($D_9$)                           & 199\,234.80      &                                                  &                             &                  \\
-            Maximum                                        & 399\,095.00      &                                                  &                             &                  \\
-            Mode                                           & 51\,000, 67\,253 &                                                  &                             &                  \\
-            \bottomrule
-        \end{tabular}
-    \end{threeparttable}
-\end{table}
+    \small
+    \begin{tabular}{lr}
+      \toprule
+      \textbf{Metric} & \textbf{Value} \\
+      \midrule
+      \multicolumn{2}{l}{\textbf{Location Measures}} \\
+      \addlinespace[2pt]
+      Minimum                      & 32\,519.00       \\
+      Lower Decile ($D_1$)         & 53\,084.40       \\
+      Lower Quartile ($Q_1$)       & 70\,179.25       \\
+      Median                       & 99\,705.00       \\
+      Mean                         & 115\,348.97      \\
+      Upper Quartile ($Q_3$)       & 146\,411.50      \\
+      Upper Decile ($D_9$)         & 199\,234.80      \\
+      Maximum                      & 399\,095.00      \\
+      Mode                         & 51\,000, 67\,253 \\
+      \midrule
+      \multicolumn{2}{l}{\textbf{Dispersion Measures}} \\
+      \addlinespace[2pt]
+      Range ($R$)                  & 366\,576.00      \\
+      Interquartile Range (IQR)    & 76\,232.25       \\
+      Interdecile Range (IDR)      & 146\,150.40      \\
+      Variance                     & 3\,631\,138\,850 \\
+      Standard Deviation           & 60\,258.93       \\
+      Relative Standard Deviation  & 0.52             \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{_figures/bp.png}
+  \end{minipage}
+  \caption{Measures of Location and Dispersion and Boxplot Diagram of Salaries (\$)}
+  \label{fig:boxplot}
+\end{figure}
 
 To conclude the shape analysis we compare the location of the Mean, Median, and Mode. In this case the following can be observed: mode $<$ median $<$ mean, which is also consistent with the skewness measures. Furthermore it is notable that the Range of measured salaries, equal to \$366\,576, is approximately twelve times the \$32\,519 minimum value. The Interquartile Range indicates that the middle 50\% of the salaries only cover \$76\,232.25 of the total range. For the Interdecile Range, this value is \$146\,150.40. The top earner takes home twice the amount of salary as the lowest paid individual in the top 10\%. The Standard Deviation of \$60\,258.93 from the mean of \$115\,348.97, resulting in a Relative Standard Deviation of 0.52,  suggests a high degree of dispersion in the dataset. These findings imply the presence of outliers.
 
@@ -166,11 +198,25 @@ To confirm the presence of outliers, we first calculate Tukey's fences. The form
 \subsection{Salary Concentration by Education Level}
 Measuring the concentration of income is important for determining the equality of income distribution within the observed earners. This can be done using the Lorenz curve and the Gini coefficient. To provide further insight, we decided to group the individuals based on their education level. The dataset includes four levels of education: Associate, Bachelor, Master and PhD. Our aim is to determine if the level of education has a notable impact on the distribution of income.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{_figures/lorenz.png}
+    \caption{Distribution of Salary Concentration by Degree}
+    \label{fig:Lorenz}
+\end{figure}
+
 We started by calculating the Cumulative Absolute and Relative Value Sums of salaries in each decile. By plotting the Lorenz curves of these concentration distributions on the same graph, the differences can be visually assessed. The final graph shows a similar deviation from the line of equality for all education levels. This is supported by the Gini indices as well, being 0.2734 for Associate, 0.2877 for Bachelor, 0.2994 for Master and 0.2683 for PhD degrees. The difference in the values for Master and Bachelor holders compared to the other groups is likely due to their lower cumulative salary share in the 40--70\% range of earners, compared to the same range for other education levels.
 
 \section{Visual Analysis of Salary and Other Variables}
 \subsection{Mean and Median Salary by Remote Ratio}
 In order to determine wether the form of remote work has an impact on expected salaries, we plotted the Mean and Median salaries for the three categories on the same graph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{_figures/avg_med_salary.png}
+    \caption{Mean and Median Salary based on Remote Ratio}
+    \label{fig:remote}
+\end{figure}
 
 The chart indicates that both Mean and Median salaries are almost identical among the three groups. The median is \$98\,817, \$99\,295, \$100\,614 for No Remote, Hybrid and Fully Remote respectively. The mean values in the same order are \$114\,140, \$115\,777 and \$116\,161. The difference between the lowest and highest values are approximately \$2000 for both metrics. The mean is consistently larger in all groups than the median, which aligns with the skewness measures discussed previously.
 
@@ -179,27 +225,75 @@ This implies that the form of remote work should not be a limiting factor for sa
 \subsection{Mean and Median Salary by Company Size}
 To extend the previous analysis, we also looked at the relationship between the size of the company and the expected salaries.
 
-The resulting chart shows, a median of \$89\,648, \$98\,122 and \$114\,564 for small, medium and large companies, respectively with mean values of \$102\,147, \$113\,600 and \$130\,322. The Median salary clearly increases as the size of the company does, with a \$9\,500 difference between small and medium companies and a \$16\,000 difference between medium and large companies. The same trend can be observed as in the previous chart, the mean being larger than the median, matching the overall skewness of the distribution.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{_figures/med_company_sizes.png}
+    \caption{Mean and Median Salary by Company Size}
+    \label{fig:size}
+\end{figure}
 
-From these numbers it is apparent that larger firms tend to offer higher salaries for AI professionals.
+The resulting chart shows, a median of \$89\,648, \$98\,122 and \$114\,564 for small, medium and large companies, respectively with mean values of \$102\,147, \$113\,600 and \$130\,322. The Median salary clearly increases as the size of the company does, with a \$9\,500 difference between small and medium companies and a \$16\,000 difference between medium and large companies. The same trend can be observed as in the previous chart, the mean being larger than the median, matching the overall skewness of the distribution. From these numbers it is apparent that larger firms tend to offer higher salaries for AI professionals.
 
 \subsection{Concentration of Salaries by Industry}
 To measure the difference between industries, we decided to consider the relative salary sums of the different industries.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{_figures/concentration_industry.png}
+    \caption{Concentration of Salaries by Industry}
+    \label{fig:industry}
+\end{figure}
 
 When taking the relative sum of salaries of different industries, we can conclude that the retail sector allocates the most money to AI salaries nominally, while the lowest amount is in the gaming category. The difference between the individual groups is not extreme, as their shares range from 6.3\% to 7.1\%.
 
 In an equal distribution all industries would have a 6.67\% share. This suggests that there is a relative balance between the industries in terms of salary distribution, despite some minor differences. The figure might be somewhat indicative of the volume of AI related infrastructural investments in various industries as well.
 
 \subsection{Distribution of Experience Level by Company Size}
-Similarly to the previous figures, the observed groups do not differ significantly from each other in this case either. A right tail distribution is visible in all three cases, with the largest share of earners having 0-1 years of experience. Half of the earners have less than 5 years of experience for both small and large companies while this value for medium ones is only 4 years. These trends suggest that people working in AI related fields are just entering the job market or the positions themselves are rather new and do not have that much history in the job market yet. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{_figures/experience_company_size.png}
+    \caption{Distribution of Experience Level by Company Size}
+    \label{fig:experience}
+\end{figure}
+
+Similarly to the previous figures, the observed groups do not differ significantly from each other in this case either. A right tail distribution is visible in all three cases, with the largest share of earners having 0-1 years of experience. Half of the earners have less than 5 years of experience for both small and large companies while this value for medium ones is only 4 years.
+
+These trends suggest that people working in AI related fields are just entering the job market or the positions themselves are rather new and do not have that much history in the job market yet.
 
 \subsection{Remote Ratio Share by Years of Experience}
-The aim of this chart is to answer the question wether the experience of individuals affect their tendency to work more remotely. There are no major deviations from one group to another, the Fully Remote and Hybrid categories combined stay between 60\% and 70\% for all levels of experience. This means the different ratios of remote work appear in roughly the same magnitude across all experience levels. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{_figures/remote_experience.png}
+    \caption{Remote Ratio Share by Years of Experience}
+    \label{fig:remote_exp}
+\end{figure}
+
+The aim of this chart is to answer the question wether the experience of individuals affect their tendency to work more remotely. There are no major deviations from one group to another, the Fully Remote and Hybrid categories combined stay between 60\% and 70\% for all levels of experience. This means the different ratios of remote work appear in roughly the same magnitude across all experience levels.
 
 This can reassure job seekers that asking for remote or hybrid work schedules should not be dependent on their experience.
 
+\subsection{Salary based on Years of Experience and Benefit Score}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{_figures/salary_experience_benefits.png}
+    \caption{Salary based on Years of Experience and Benefit Score}
+    \label{fig:benefit}
+\end{figure}
+
+With this figure our goal is to determine wether salaries and company benefits tend to increase together, and how does the experience of the employee affect these metrics. We can observe that for lower years of experience lower benefits scores are concentrated around lower salaries. As the years of experience grows, this characteristic becomes less and less prominent, with benefit scores scattered widely across all salary levels. At ten or more years of experience the total share of lower benefits scores seems to be less than for positions requiring less experience. Overall higher salaries do not indicate higher benefits across all groups, for the lower half of the experience spectrum, more benefits can be expected for higher paying jobs. 
+
 \subsection{Salary based on Years of Experience and Company Size}
-This figure provides an overview of the relationship between years of experience, company size and salary. It can act as a helpful tool for job seekers to understand how their experience and the size of the company they are applying to might affect their salary expectations. It can also help companies to adjust their salary policy to the competitors.
+In a similar fashion to the previous one, this figure provides an overview of the relationship between years of experience, company size and salary. It can act as a helpful tool for job seekers to understand how their experience and the size of the company they are applying to might affect their salary expectations. It can also help companies to adjust their salary policy to the competitors.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{_figures/salary_experience_company_size.png}
+    \caption{Salary based on Years of Experience and Company Size}
+    \label{fig:exp_size}
+\end{figure}
 
 Years of experience has a definite positive effect on the salary of employees, with company size also having a clearly visible impact. By calculating the correlation coefficient, coefficient of determination and equations that describe the trend lines for each company size group, we got the following:
 \begin{table}[htbp]
@@ -208,16 +302,16 @@ Years of experience has a definite positive effect on the salary of employees, w
     \caption{Trend Line Equations for Salary based on Years of Experience and Company Size}
     \begin{tabular}{lcrr}
         \toprule
-        \textbf{Company Size} & \textbf{Equation} & \textbf{R} & \textbf{R$^2$} \\
+        \textbf{Company Size} & \textbf{Equation}                               & \textbf{R} & \textbf{R$^2$} \\
         \midrule
-        Small & 7\,051.49 $\times$ Years Experience + 57\,749.4 & 0.7551 & 0.5702 \\
-        Medium & 8\,007.15 $\times$ Years Experience + 63\,431.1 & 0.7541 & 0.5687 \\
-        Large & 9\,067.69 $\times$ Years Experience + 74\,192.7 & 0.7600 & 0.5776 \\
+        Small                 & 7\,051.49 $\times$ Years Experience + 57\,749.4 & 0.7551     & 0.5702         \\
+        Medium                & 8\,007.15 $\times$ Years Experience + 63\,431.1 & 0.7541     & 0.5687         \\
+        Large                 & 9\,067.69 $\times$ Years Experience + 74\,192.7 & 0.7600     & 0.5776         \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-The equations indicate a \$1\,000 difference between the company sizes in the additional salary earned for each extra year of experience. An employee can expect a \$2\,000 higher salary for each year spent in the field at a large company than at a small one. It can also be stated that the salary ranges widen as the years of experience grows. At lower experience levels, the range of salaries is around \$100\,000, while at 10 years it reaches \$300\,000 and stays at a similar level for higher levels of experience. 
+The equations indicate a \$1\,000 difference between the company sizes in the additional salary earned for each extra year of experience. An employee can expect a \$2\,000 higher salary for each year spent in the field at a large company than at a small one. It can also be stated that the salary ranges widen as the years of experience grows. At lower experience levels, the range of salaries is around \$100\,000, while at 10 years it reaches \$300\,000 and stays at a similar level for higher levels of experience.
 
 The expected salaries at no experience are \$57\,749.4, \$63\,431.1 and \$74\,192.7 for small, medium and large companies respectively.
 This and the \$1000 differences in slopes account to the fact that larger companies can offer significantly higher salaries for more experienced employees.
@@ -226,6 +320,13 @@ It can be stated that there is a strong linear relationship between years of exp
 
 \subsection{Dashboard for Job Seekers}
 As a final visualization we formulated a dashboard that contains three of the previously mentioned figures. It consists of the scatter plot of Salary based on Years of Experience and Company Size, the Concentration of Salaries by Industry and the Average and Median Salary by Remote Ratio. The dashboard also allows for filtering based on the Education Required for the position and Years of Experience.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{_figures/dashboard.png}
+    \caption{Dashboard for Job Seekers}
+    \label{fig:dashboard}
+\end{figure}
 
 The goal of this visualization tool is to help job seekers compare expected salaries for positions in different company sizes and methods of remote work, providing insight into industries as well, all for their respective education levels. This tool can also help decision making on a managerial level, by providing information about the salary that other companies offer for a similar position.
 
