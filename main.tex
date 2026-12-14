@@ -79,7 +79,7 @@ By plotting a histogram using the bins described (Figure~\ref{fig:freq_eq}), it 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{_figures/freq_uneq.png}
-    \caption{Frequency Distribution of Salaries Using Bins of Unequal Length}
+    r\caption{Frequency Distribution of Salaries Using Bins of Unequal Length (visual width not representative of actual length)}
     \label{fig:freq_uneq}
 \end{figure}
 
@@ -195,7 +195,7 @@ Pearson's second skewness coefficient indicates a moderate right skew on the who
 
 To conclude the shape analysis, we compare the location of the mean, median, and mode. In this case, the following can be observed: mode $<$ median $<$ mean, which is also consistent with the skewness measures. Furthermore, it is notable that the range of measured salaries, equal to \$366\,576, is approximately eleven times the \$32\,519 minimum value. The Interquartile Range indicates that the middle 50\% of the salaries only cover \$76\,232.25 of the total range. For the Interdecile Range, this value is \$146\,150.40. The top earner takes home twice as much as the lowest-paid individual in the top 10\%. The Standard Deviation of \$60\,258.93 around the mean of \$115\,348.97, resulting in a Relative Standard Deviation of 0.52, suggests a high degree of dispersion in the dataset. These findings imply the presence of outliers.
 
-To confirm the presence of outliers, we calculated Tukey's fences. The formulas $Q_1 - 1.5 \times \text{IQR}$ and $Q_3 + 1.5 \times \text{IQR}$ are used to calculate the lower and upper fences, respectively. The resulting fences are $-$\$44\,169.13 and \$260\,759.88. Since the lower fence is below the minimum value, we can conclude that there are no lower outliers. The upper fence, however, separates 483 outliers from the rest of the distribution, which appear as individual points above the upper whisker in Figure~\ref{fig:boxplot}.
+To confirm the presence of outliers, we calculated Tukey's fences. The formulas $Q_1 - 1.5 \times \text{IQR}$ and $Q_3 + 1.5 \times \text{IQR}$ are used to calculate the lower and upper fences, respectively. The resulting fences are $-$\$44\,169.13 and \$260\,759.88. Since the lower fence is below the minimum value, we can conclude that there are no lower outliers. The upper fence, however, separates 483 observations from the rest of the distribution, which appear as individual points above the upper whisker in Figure~\ref{fig:boxplot}. These can not be considered true outliers, as they are distributed in a relatively uniform way from the upper fence to the maximum value, they are rather a characteristic of the salary distribution.
 
 \subsection{Salary Concentration by Education Level}
 Measuring the concentration of income is important for determining the equality of income distribution within the observed earners. This can be done using the Lorenz curve and the Gini coefficient. To provide further insight, we decided to group the individuals based on their education level. The dataset includes four levels of education: Associate, Bachelor, Master and PhD. Our aim is to determine if the level of education has a notable impact on the distribution of income.
@@ -248,7 +248,7 @@ To measure the difference between industries, we decided to consider the relativ
 
 When taking the relative sum of salaries of different industries (Figure~\ref{fig:industry}), we can conclude that the retail sector allocates the most money to AI salaries nominally, while the lowest amount is in the gaming category. The difference between the individual groups is not extreme, as their shares range from 6.3\% to 7.1\%.
 
-In an equal distribution all 15 industries would have a 6.67\% share. This suggests that there is a relative balance between the industries in terms of salary distribution, despite some minor differences. The figure might be somewhat indicative of the volume of AI-related infrastructural investments in various industries as well.
+In an equal distribution all 15 industries would have a 6.67\% share. This suggests that there is a relative balance between the industries in terms of salary distribution, despite some minor differences which are mainly due to individual industries having different numbers of salaries listed. The figure might be somewhat indicative of the volume of AI-related infrastructural investments in various industries as well.
 
 \subsection{Distribution of Experience Level by Company Size}
 
@@ -350,7 +350,7 @@ Years of experience has a definite positive effect on the salary of employees, w
     \end{tabular}
 \end{table}
 
-The equations indicate a \$1\,000 difference between the company sizes in the additional salary earned for each extra year of experience. An employee can expect a \$2\,000 higher salary for each year spent in the field at a large company than at a small one. It can also be stated that the salary ranges widen as the years of experience grow. At lower experience levels, the range of salaries is around \$100\,000, while at 10 years it reaches \$300\,000 and stays at a similar level for higher levels of experience.
+The equations indicate a \$1\,000 difference between the company sizes in the additional salary earned for each extra year of experience. An employee can expect an additional \$2\,000 for each year spent in the field at a large company than at a small one. It can also be stated that the salary ranges widen as the years of experience grow. At lower experience levels, the range of salaries is around \$100\,000, while at 10 years it reaches \$300\,000 and stays at a similar level for higher levels of experience.
 
 The expected salaries at no experience are \$57\,749.4, \$63\,431.1 and \$74\,192.7 for small, medium and large companies respectively. This and the \$1\,000 differences in slopes account for the fact that larger companies can offer significantly higher salaries for more experienced employees.
 
